@@ -1,0 +1,42 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.lowarrayproject;
+
+/**
+ *
+ * @author user
+ */
+class SimpleArrayContainer {
+
+    private long[] dataArray;
+
+    public SimpleArrayContainer(int arrayCapacity) {
+        dataArray = new long[arrayCapacity];
+    }
+
+    public void insertValueAt(int position, long targetValue) {
+        dataArray[position] = targetValue;
+    }
+
+    public long retrieveValueAt(int position) {
+        return dataArray[position];
+    }
+
+    public void removeElementAt(int position, int totalElements) {
+        for (int currentIndex = position; currentIndex < totalElements - 1; currentIndex++) {
+            dataArray[currentIndex] = dataArray[currentIndex + 1];
+        }
+    }
+
+    public int calculateFrequency(long searchItem, int totalElements) {
+        int matchCount = 0;
+        for (int currentIndex = 0; currentIndex < totalElements; currentIndex++) {
+            if (dataArray[currentIndex] == searchItem) {
+                matchCount++;
+            }
+        }
+        return matchCount;
+    }
+}

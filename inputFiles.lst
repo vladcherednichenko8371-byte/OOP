@@ -1,0 +1,26 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.firstlist;
+
+/**
+ *
+ * @author user
+ */
+public class ChainApplication {
+    public static void main(String[] cmdLineArgs) {
+        SingleChain mainChain = new SingleChain();
+
+        mainChain.addStart(22);
+        mainChain.addStart(44);
+        mainChain.addStart(66);
+
+        mainChain.showChain(); // Вивід списку
+
+        mainChain.removeStart(); // Видалення першого
+        mainChain.removeStart(); // Видалення другого
+
+        mainChain.showChain(); // Повторний вивід
+    }
+}

@@ -1,0 +1,44 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+package com.mycompany.lowarrayproject;
+
+/**
+ *
+ * @author user
+ */
+public class SimpleArrayRunner {
+    public static void main(String[] args) {
+        SimpleArrayContainer containerInstance = new SimpleArrayContainer(100);
+        int elementCount = 10;
+
+        long[] initialData = {87, 45, 75, 63, 45, 99, 45, 23, 45, 12};
+        for (int idx = 0; idx < elementCount; idx++) {
+            containerInstance.insertValueAt(idx, initialData[idx]);
+        }
+
+        System.out.print("Масив: ");
+        for (int idx = 0; idx < elementCount; idx++) {
+            System.out.print(containerInstance.retrieveValueAt(idx) + " ");
+        }
+        System.out.println();
+
+        long targetElement = 45;
+        int occurrencesCount = containerInstance.calculateFrequency(targetElement, elementCount);
+        System.out.println("Кількість елементів, рівних " + targetElement + ": " + occurrencesCount);
+
+        for (int idx = 0; idx < elementCount; idx++) {
+            if (containerInstance.retrieveValueAt(idx) == targetElement) {
+                containerInstance.removeElementAt(idx, elementCount);
+                elementCount--;
+                break;
+            }
+        }
+
+        System.out.print("Масив після видалення першого " + targetElement + ": ");
+        for (int idx = 0; idx < elementCount; idx++) {
+            System.out.print(containerInstance.retrieveValueAt(idx) + " ");
+        }
+        System.out.println();
+    }
+}
